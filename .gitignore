@@ -10,7 +10,7 @@ __pycache__/
 env/
 venv/
 
-# Ignore local environment + IDE
+# Local environment + IDE
 .env
 *.env
 .vscode/
@@ -29,14 +29,16 @@ package-lock.json
 # -------------------------
 data/
 results/
-test_results_with_probs.csv
 
-# Model folders (e.g., wav2vec2)
-wav2vec2 emotion model/
+# Large model folders
+wav2vec2_emotion_model/
 models/
+
+# Model weight file types
 *.pt
 *.pth
 *.bin
+*.safetensors
 *.onnx
 
 # -------------------------
@@ -57,7 +59,7 @@ logs/
 Thumbs.db
 
 # -------------------------
-# Testing / temp files
+# Testing files
 # -------------------------
 test_inference.py
 test.py
