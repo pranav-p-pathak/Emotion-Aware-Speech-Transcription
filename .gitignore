@@ -1,0 +1,63 @@
+# -------------------------
+# Python
+# -------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pytest_cache/
+.venv/
+env/
+venv/
+
+# Ignore local environment + IDE
+.env
+*.env
+.vscode/
+.idea/
+
+# -------------------------
+# Node / JavaScript
+# -------------------------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+
+# -------------------------
+# Project Data & Models
+# -------------------------
+data/
+results/
+test_results_with_probs.csv
+
+# Model folders (e.g., wav2vec2)
+wav2vec2 emotion model/
+models/
+*.pt
+*.pth
+*.bin
+*.onnx
+
+# -------------------------
+# Audio Files
+# -------------------------
+*.wav
+
+# -------------------------
+# Logs
+# -------------------------
+logs/
+*.log
+
+# -------------------------
+# OS files
+# -------------------------
+.DS_Store
+Thumbs.db
+
+# -------------------------
+# Testing / temp files
+# -------------------------
+test_inference.py
+test.py
