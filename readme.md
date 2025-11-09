@@ -1,71 +1,85 @@
-🎙️ Emotion-Aware Speech Transcription
+# 🎙️ Emotion-Aware Speech Transcription
 
-A dual-model system combining Automatic Speech Recognition (ASR) and Emotion Detection for emotion-aware speech transcription optimized for Indian accents.
+A dual-model system combining **Automatic Speech Recognition (ASR)** and **Speech Emotion Recognition (SER)** for generating emotion-aware speech transcriptions, highly optimized for **Indian accents**.
 
-⭐ Overview
+[Image of a flow diagram showing the steps: Audio Input -> Split into two paths (Path 1: ASR Model -> Transcription Text; Path 2: Emotion Model -> Emotion Label & Confidence) -> Final Merged Output (Text + Emotion + Confidence)]
 
-This project integrates:
+---
 
-✅ ASR Model: ai4bharat/indic-seamless (Indian-accent optimized ASR)
-✅ Emotion Model: Fine-tuned Dpngtm/wav2vec2-emotion-recognition on an Indian-accent speech-emotion dataset
+## ⭐ Overview
 
-Together, they generate:
+This project provides an end-to-end solution for transcribing spoken audio while simultaneously identifying the speaker's emotional state. Its key strength is the use of models specifically tuned for the nuances of **Indian English and accents**.
 
-✅ Accurate transcription
+### Integration Highlights
 
-✅ Emotion labels & confidence per audio segment
+✅ **ASR Model:** `ai4bharat/indic-seamless` (Indian-accent optimized ASR)
+✅ **Emotion Model:** Fine-tuned `Dpngtm/wav2vec2-emotion-recognition` on an Indian-accent speech-emotion dataset.
 
-✅ Ready to deploy API (FastAPI)
+### Generated Output
 
-✅ Ready for React web app integration
+* **Accurate Transcription** of the spoken text.
+* **Emotion Labels** (e.g., *anger, happy, sad, neutral*) with confidence scores per audio segment.
 
-📦 Features
+### Deployment & Integration
 
-✅ Indian-accent optimized speech recognition
-✅ Emotion classification (anger, happy, sad, neutral, etc.)
-✅ End-to-end inference pipeline
-✅ Full training pipeline for emotion model
-✅ Dataset preprocessing scripts included
-✅ Clean project structure & GPU-friendly training
+* **Ready-to-deploy API** built with **FastAPI**.
+* Designed for seamless integration with a **React web application** (front-end not included).
 
-📂 Project Structure
+---
+
+## 📦 Features
+
+* 🇮🇳 **Indian-Accent Optimized** speech recognition.
+* 🧠 **Emotion Classification** (e.g., anger, happy, sad, neutral, fear, disgust, surprise).
+* ➡️ **End-to-end inference pipeline** for real-time results.
+* ⚙️ **Full training pipeline** for fine-tuning the Emotion Model.
+* 🧹 **Dataset preprocessing scripts** included.
+* 🗂 **Clean project structure** and **GPU-friendly training**.
+
+---
+
+## 📂 Project Structure
+
+```bash
 Emotion-Aware-Speech-Transcription/
 │
-├── app.py
-├── inference.py
-├── ravdess_preprocess.py
-├── split_dataset.py
+├── app.py                # FastAPI application entry point
+├── inference.py          # Script for command-line inference
+├── ravdess_preprocess.py # Script for initial dataset processing
+├── split_dataset.py      # Script to split the dataset into train/val/test
 │
 ├── data/
-│   └── processed/
-│       └── indian_16khz_split/
-│            ├── train/
-│            ├── val/
-│            └── test/
+│   └── processed/
+│       └── indian_16khz_split/  # Place your processed audio and CSV files here
+│            ├── train/
+│            ├── val/
+│            └── test/
 │
-├── wav2vec2_emotion_model/      ← PLACE EMOTION MODEL HERE
+├── wav2vec2_emotion_model/      ← **PLACE EMOTION MODEL FILES HERE**
 │
-├── asr_model/                   ← PLACE ASR MODEL HERE
+├── asr_model/                   ← **PLACE ASR MODEL FILES HERE**
 │
-├── results/                     ← Training outputs (ignored in Git)
-├── logs/                        ← Training logs
+├── results/                     ← Training outputs
+├── logs/                        ← Training logs
 │
 └── README.md
 
-📥 Required Models
+🗂 Dataset Format
+To train the Emotion Model, your dataset must be organized under the data/processed/ directory.
 
-This project uses two models:
-
-✅ 1. Emotion Recognition Model
-
-Base Model: Dpngtm/wav2vec2-emotion-recognition
-Fine-tuned further on an Indian accent emotional dataset.
-
-🔗 Download:
-
-https://huggingface.co/Dpngtm/wav2vec2-emotion-recognition
-
-📌 Place files here:
+Directory Structure
+data/
+└── processed/
+    └── indian_16khz_split/
+        ├── train/
+        │    ├── indian_train_clean.csv
+        │    └── audio.wav (your audio files)
+        ├── val/
+        │    ├── indian_val_clean.csv
+        │    └── audio.wav (your audio files)
+        └── test/
+             ├── indian_test_clean.csv
+             └── audio.wav (your audio files)
 wav2vec2_emotion_model/
 │
 ├── config.json
@@ -75,16 +89,20 @@ wav2vec2_emotion_model/
 ├── special_tokens_map.json
 └── model.safetensors
 
-✅ 2. ASR Model (Speech-to-Text)
 
-Model: ai4bharat/indic-seamless
-Optimized for Indian languages & Indian accents.
+---
 
-🔗 Download:
+# ✅ 2. ASR Model (Speech-to-Text)
 
-https://huggingface.co/ai4bharat/indic-seamless
+| Detail        | Value |
+|---------------|-------|
+| **Model** | `ai4bharat/indic-seamless` |
+| **Optimization** | Optimized for Indian languages & Indian accents |
+| **Download Link** | https://huggingface.co/ai4bharat/indic-seamless |
 
-📌 Place files here:
+### 📌 Place files here:
+
+
 asr_model/
 │
 ├── config.json
@@ -93,158 +111,33 @@ asr_model/
 ├── model.safetensors
 └── vocab.json (if included)
 
-🗂 Dataset Format
 
-Dataset must follow:
+---
+
+# 🗂 Dataset Format
+
+To train the Emotion Model, your dataset must be organized under the `data/processed/` directory as follows:
 
 data/
 └── processed/
-    └── indian_16khz_split/
-        ├── train/
-        │    ├── indian_train_clean.csv
-        │    └── audio.wav
-        ├── val/
-        │    ├── indian_val_clean.csv
-        │    └── audio.wav
-        └── test/
-             ├── indian_test_clean.csv
-             └── audio.wav
+└── indian_16khz_split/
+├── train/
+│ ├── indian_train_clean.csv
+│ └── *.wav
+├── val/
+│ ├── indian_val_clean.csv
+│ └── *.wav
+└── test/
+├── indian_test_clean.csv
+└── *.wav
 
 
-Each CSV must contain:
+### Required CSV Columns
 
-column	description
-file_path	path to audio file
-emotion	emotion label
-🔧 Installation
-Clone the repo
-git clone https://github.com/pranav-p-pathak/Emotion-Aware-Speech-Transcription.git
-cd Emotion-Aware-Speech-Transcription
+| Column     | Description |
+|------------|-------------|
+| **file_path** | Path to the WAV audio file |
+| **emotion**   | Emotion label for classification |
 
-Create environment
-python -m venv .venv
-./.venv/Scripts/activate     # Windows
-source .venv/bin/activate    # Linux/Mac
+---
 
-Install dependencies
-pip install -r requirements.txt
-
-
-If missing, install manually:
-
-pip install torch datasets transformers soundfile pandas numpy scikit-learn fastapi uvicorn
-
-🏋️ Training the Emotion Model
-
-Your training script loads:
-
-Wav2Vec2Processor
-
-Fine-tuned Indian accent emotion dataset
-
-Trainer + accuracy metric
-
-To start training:
-
-python train_emotion_model.py
-
-
-After training, the model will be saved to:
-
-./wav2vec2_emotion_model/
-
-🎧 Inference (Transcription + Emotion)
-
-Run:
-
-python inference.py --file path/to/audio.wav
-
-
-Example output:
-
-{
-  "transcription": "I am not feeling good about this.",
-  "emotion": "Sad",
-  "emotion_confidence": 0.91
-}
-
-🚀 API Usage (FastAPI)
-
-Start the server:
-
-uvicorn app:app --reload
-
-
-Send an audio file to:
-
-POST /predict
-
-
-Response example:
-
-{
-  "text": "Hello, how are you?",
-  "emotion": "Happy",
-  "confidence": 0.87
-}
-
-🔧 Internals
-✅ ASR
-
-Uses:
-
-ai4bharat/indic-seamless
-
-
-This handles Indian-accent transcription.
-
-✅ Emotion Model
-
-Wav2Vec2 model:
-
-Dpngtm/wav2vec2-emotion-recognition
-
-
-Fine-tuned further on Indian-accent emotion dataset.
-
-⚠️ Important: Git Ignore
-
-These folders should never be pushed to GitHub:
-
-data/
-results/
-models/
-wav2vec2_emotion_model/
-asr_model/
-*.wav
-*.pt
-*.bin
-*.onnx
-*.safetensors
-
-🧪 Example Workflow
-
-1️⃣ User uploads audio
-2️⃣ ASR transcribes speech via IndicSeamless
-3️⃣ Wav2Vec2 emotion model classifies emotion
-4️⃣ Output merged:
-
-Text + Emotion + Confidence
-
-
-✅ Useful for chat apps, call analysis, sentiment trackers, and more.
-
-🤝 Contributing
-
-Pull requests are welcome!
-
-📄 License
-
-MIT License (or specify another if you prefer)
-
-If you want, I can also make you:
-
-✅ A project banner
-✅ A diagram explaining pipeline flow
-✅ Usage examples in the README
-✅ A requirements.txt for your repo
