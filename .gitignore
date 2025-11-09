@@ -5,16 +5,9 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
-*.pytest_cache/
 .venv/
 env/
 venv/
-
-# Local environment + IDE
-.env
-*.env
-.vscode/
-.idea/
 
 # -------------------------
 # Node / JavaScript
@@ -22,19 +15,20 @@ venv/
 node_modules/
 npm-debug.log*
 yarn-error.log*
-package-lock.json
 
 # -------------------------
-# Project Data & Models
+# Data & Results (LARGE)
 # -------------------------
 data/
 results/
 
-# Large model folders
-wav2vec2_emotion_model/
+# -------------------------
+# Model directories & weights
+# -------------------------
 models/
+wav2vec2_emotion_model/
 
-# Model weight file types
+# Weight file types
 *.pt
 *.pth
 *.bin
@@ -42,7 +36,7 @@ models/
 *.onnx
 
 # -------------------------
-# Audio Files
+# Audio Files (LARGE)
 # -------------------------
 *.wav
 
@@ -59,7 +53,12 @@ logs/
 Thumbs.db
 
 # -------------------------
-# Testing files
+# Ignore test scripts
 # -------------------------
-test_inference.py
 test.py
+test_inference.py
+
+# -------------------------
+# CSV outputs
+# -------------------------
+test_results_with_probs.csv
